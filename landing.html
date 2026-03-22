@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 способов заработка — бесплатный гайд</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8de;
+    --red: #e03c2b;
+    --red-dark: #b52d1e;
+    --gold: #d4a843;
+    --muted: #6b6355;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1, h2, h3 { font-family: 'Unbounded', sans-serif; line-height: 1.15; }
+
+  /* ─── UTILITIES ─── */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  .tag {
+    display: inline-block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .red { color: var(--red); }
+  .gold { color: var(--gold); }
+
+  /* ─── CTA BUTTON ─── */
+  .btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 40px;
+    border: none;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.12) 0%, transparent 60%);
+  }
+  .btn:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+  }
+  .btn-ghost:hover { background: var(--white); color: var(--black); }
+  .microcopy {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    letter-spacing: .04em;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--red);
+    margin: 32px 0;
+  }
+
+  /* ════════════════════════════════════
+     HERO
+  ════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(224,60,43,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+  }
+  .hero-h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 28px;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--red);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 19px;
+    color: var(--cream);
+    max-width: 560px;
+    margin-bottom: 48px;
+    font-weight: 500;
+  }
+  .hero-ticker {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(245,240,232,.1);
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .ticker-item strong {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .ticker-item span { font-size: 13px; color: var(--muted); }
+
+  /* ─── FEAR STRIP ─── */
+  #fear-strip {
+    background: var(--red);
+    padding: 20px 0;
+    overflow: hidden;
+  }
+  .fear-marquee {
+    white-space: nowrap;
+    animation: marquee 22s linear infinite;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .fear-marquee span { margin: 0 40px; opacity: .9; }
+  .fear-marquee span::before { content: '→ '; }
+
+  /* ════════════════════════════════════
+     PAIN
+  ════════════════════════════════════ */
+  #pain { padding: 100px 0; }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .pain-card {
+    background: #141414;
+    padding: 32px;
+    border-left: 3px solid transparent;
+    transition: border-color .2s;
+  }
+  .pain-card:hover { border-left-color: var(--red); }
+  .pain-card .icon { font-size: 28px; margin-bottom: 14px; }
+  .pain-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+  .pain-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  @media(max-width:580px){ .pain-grid { grid-template-columns: 1fr; } }
+
+  /* ════════════════════════════════════
+     INTRIGUE / TABLE
+  ════════════════════════════════════ */
+  #intrigue { padding: 100px 0; background: #0e0e0e; }
+  .truth-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    font-size: 14px;
+  }
+  .truth-table th {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #222;
+  }
+  .truth-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #1a1a1a;
+    vertical-align: middle;
+  }
+  .truth-table tr:last-child td { border-bottom: none; }
+  .truth-table .winner { background: rgba(212,168,67,.07); }
+  .truth-table .winner td:first-child { border-left: 3px solid var(--gold); }
+  .status-bad { color: #c0392b; font-weight: 700; }
+  .status-ok { color: #e67e22; font-weight: 700; }
+  .status-good { color: #27ae60; font-weight: 700; }
+  .blur-row td:not(:first-child) {
+    filter: blur(5px);
+    user-select: none;
+    color: var(--muted);
+  }
+  .blur-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  /* ════════════════════════════════════
+     MATH / CALC
+  ════════════════════════════════════ */
+  #math { padding: 100px 0; }
+  .calc-box {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    padding: 48px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .calc-box::before {
+    content: 'СЦЕНАРИЙ №1';
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--gold);
+    opacity: .6;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 15px;
+  }
+  .calc-row:last-of-type { border-bottom: none; }
+  .calc-row .label { color: var(--muted); }
+  .calc-row .value { font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 700; }
+  .calc-total {
+    margin-top: 32px;
+    padding: 24px;
+    background: rgba(212,168,67,.1);
+    border: 1px solid rgba(212,168,67,.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .calc-total .label { font-size: 13px; color: var(--cream); font-weight: 600; letter-spacing: .04em; }
+  .calc-total .value { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 900; color: var(--gold); }
+
+  /* ════════════════════════════════════
+     OBJECTIONS
+  ════════════════════════════════════ */
+  #objections { padding: 100px 0; background: #0e0e0e; }
+  .obj-list { margin-top: 40px; display: flex; flex-direction: column; gap: 2px; }
+  .obj-item {
+    background: #141414;
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 20px;
+    align-items: start;
+    border-left: 3px solid #1e1e1e;
+    transition: border-color .2s;
+  }
+  .obj-item:hover { border-left-color: var(--gold); }
+  .obj-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 900;
+    line-height: 1.5;
+  }
+  .obj-q { font-weight: 700; margin-bottom: 8px; font-size: 16px; }
+  .obj-a { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ════════════════════════════════════
+     PLAN / TIMELINE
+  ════════════════════════════════════ */
+  #plan { padding: 100px 0; }
+  .timeline { margin-top: 48px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+    align-items: start;
+  }
+  .tl-dot {
+    width: 48px; height: 48px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-body h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+  .tl-body p { font-size: 15px; color: var(--muted); }
+  .tl-result {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    color: var(--gold);
+    border: 1px solid rgba(212,168,67,.4);
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  /* ════════════════════════════════════
+     FEAR / FORK CTA
+  ════════════════════════════════════ */
+  #fork { padding: 100px 0; background: #0e0e0e; }
+  .fork-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 48px;
+  }
+  .fork-card {
+    padding: 48px 36px;
+    position: relative;
+  }
+  .fork-bad { background: #141414; }
+  .fork-good { background: #181310; border: 1px solid rgba(212,168,67,.3); }
+  .fork-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .fork-bad .fork-label { color: var(--muted); }
+  .fork-good .fork-label { color: var(--gold); }
+  .fork-card ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .fork-card li {
+    font-size: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: start;
+    line-height: 1.5;
+  }
+  .fork-bad li::before { content: '✕'; color: #c0392b; flex-shrink: 0; font-weight: 700; }
+  .fork-good li::before { content: '✓'; color: var(--gold); flex-shrink: 0; font-weight: 700; }
+  .fork-income {
+    margin-top: 28px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .fork-income small { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; letter-spacing: .08em; text-transform: uppercase; }
+  @media(max-width:620px){ .fork-grid { grid-template-columns: 1fr; } }
+
+  /* ════════════════════════════════════
+     WHY FREE
+  ════════════════════════════════════ */
+  #why-free {
+    padding: 80px 0;
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .why-free-inner {
+    display: flex;
+    gap: 48px;
+    align-items: start;
+  }
+  .why-free-icon {
+    font-size: 48px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .why-free-text h2 { font-size: 26px; margin-bottom: 16px; }
+  .why-free-text p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+  .why-free-text strong { color: var(--white); }
+  @media(max-width:580px){ .why-free-inner { flex-direction: column; } }
+
+  /* ════════════════════════════════════
+     FORM
+  ════════════════════════════════════ */
+  #form { padding: 100px 0; }
+  .form-wrap {
+    background: #111;
+    border: 1px solid #222;
+    padding: 60px 48px;
+    max-width: 540px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-wrap::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(212,168,67,.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .form-wrap h2 { font-size: 26px; margin-bottom: 8px; }
+  .form-wrap .sub { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+  .field { margin-bottom: 16px; }
+  .field input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color .2s;
+    border-radius: 2px;
+  }
+  .field input::placeholder { color: #4a4a4a; }
+  .field input:focus { border-color: var(--gold); }
+  .form-btn { width: 100%; font-size: 14px; padding: 20px; }
+  .guarantee {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .guarantee strong { color: var(--cream); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px 0;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  /* ─── FADE-IN ANIMATION ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── URGENCY BANNER ─── */
+  .urgency-bar {
+    background: #1a0f00;
+    border: 1px solid rgba(212,168,67,.3);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    font-size: 14px;
+  }
+  .urgency-bar .dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+  .urgency-bar strong { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ─────────────── HERO ─────────────── -->
+<section id="hero">
+  <div class="container">
+    <div class="fade-up">
+      <div class="urgency-bar">
+        <div class="dot"></div>
+        <span>Прямо сейчас гайд читают <strong>247 человек</strong> — некоторые из них станут вашими конкурентами</span>
+      </div>
+      <p class="hero-eyebrow">Бесплатный гайд · PDF · 47 страниц</p>
+      <h1 class="hero-h1">
+        Ваш доход держится<br>
+        на <em>одной ножке</em>.<br>
+        Долго не простоит.
+      </h1>
+      <p class="hero-sub">
+        9 способов заработка — разобраны по цифрам, срокам и потолку дохода. Один из них позволяет выйти на <strong style="color:var(--gold)">450 000 ₽ в первый месяц</strong> без стартового капитала.
+      </p>
+      <a href="#form" class="btn">Забрать гайд бесплатно →</a>
+      <span class="microcopy">Без спама. Только практика. Скачать за 30 секунд.</span>
+    </div>
+    <div class="hero-ticker fade-up">
+      <div class="ticker-item"><strong>9</strong><span>способов заработка</span></div>
+      <div class="ticker-item"><strong>450к ₽</strong><span>прибыль в месяц №1</span></div>
+      <div class="ticker-item"><strong>30 дней</strong><span>до первого результата</span></div>
+      <div class="ticker-item"><strong>0 ₽</strong><span>стоимость гайда</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── MARQUEE ─────────────── -->
+<div id="fear-strip">
+  <div class="fear-marquee">
+    <span>Каждый день без второго источника дохода — это упущенный день</span>
+    <span>Одна зарплата — одна точка отказа</span>
+    <span>Гайд бесплатный, но время — нет</span>
+    <span>Пока вы думаете, другие уже читают</span>
+    <span>Каждый день без второго источника дохода — это упущенный день</span>
+    <span>Одна зарплата — одна точка отказа</span>
+    <span>Гайд бесплатный, но время — нет</span>
+    <span>Пока вы думаете, другие уже читают</span>
+  </div>
+</div>
+
+<!-- ─────────────── PAIN ─────────────── -->
+<section id="pain">
+  <div class="container">
+    <div class="fade-up">
+      <span class="tag">Проблема</span>
+      <h2 style="font-size:clamp(28px,4vw,42px); margin-bottom:16px;">Вы знаете это ощущение.</h2>
+      <p style="color:var(--muted); font-size:17px; max-width:580px;">Утром — работа. Вечером — тревога. Деньги приходят ровно один раз в месяц. И любое «неловкое движение» — увольнение, болезнь, кризис — обнуляет всё.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card fade-up">
+        <div class="icon">🧱</div>
+        <h3>«Потолок» на одной работе</h3>
+        <p>Ваш доход ограничен одним человеком — начальником. Он решает, сколько вы стоите.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">⏱️</div>
+        <h3>Деньги только пока вы работаете</h3>
+        <p>Заболели — не зарабатываете. Уволили — не зарабатываете. Это не доход, это аренда вашего времени.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">😰</div>
+        <h3>Страх перед «вдруг что-то случится»</h3>
+        <p>Подушки безопасности нет. Любая внештатная ситуация — удар прямо в финансы.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">📉</div>
+        <h3>Вы это чувствуете, но не знаете, с чего начать</h3>
+        <p>В интернете тысячи советов. Большинство — либо требуют миллион, либо не работают. Вы просто не знаете, кому верить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── INTRIGUE ─────────────── -->
+<section id="intrigue">
+  <div class="container">
+    <div class="fade-up">
+      <span class="tag">Честный анализ</span>
+      <h2 style="font-size:clamp(26px,4vw,40px); margin-bottom:16px;">Правда, которую не скажут гуру</h2>
+      <p style="color:var(--muted); font-size:17px; max-width:600px;">Мы взяли 9 популярных способов заработка и прогнали каждый через три жёстких фильтра. Результат — вот эта таблица:</p>
+    </div>
+    <table class="truth-table fade-up">
+      <thead>
+        <tr>
+          <th>Способ</th>
+          <th>Стартовый капитал</th>
+          <th>Первые деньги</th>
+          <th>Потолок 450к+</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Работа по найму</td>
+          <td class="status-bad">0 ₽</td>
+          <td class="status-ok">Сразу</td>
+          <td class="status-bad">✕ Нет</td>
+        </tr>
+        <tr>
+          <td>Франшиза</td>
+          <td class="status-bad">от 500 000 ₽</td>
+          <td class="status-bad">6–18 мес</td>
+          <td class="status-ok">Возможно</td>
+        </tr>
+        <tr class="winner">
+          <td><strong style="color:var(--gold)">★ Инфобизнес + МЛМ</strong></td>
+          <td class="status-good">от 45 000 ₽</td>
+          <td class="status-good">1–15 дней</td>
+          <td class="status-good">✓ Да</td>
+        </tr>
+        <tr class="blur-row">
+          <td>Способ №4</td>
+          <td>— — —</td>
+          <td>— — —</td>
+          <td>— — —</td>
+        </tr>
+        <tr class="blur-row">
+          <td>Способ №5</td>
+          <td>— — —</td>
+          <td>— — —</td>
+          <td>— — —</td>
+        </tr>
+        <tr class="blur-row">
+          <td>Способ №6–9</td>
+          <td>— — —</td>
+          <td>— — —</td>
+          <td>— — —</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="blur-note fade-up">Остальные 6 способов — с полным разбором и формулами расчёта — внутри гайда</p>
+    <div style="text-align:center; margin-top:36px;" class="fade-up">
+      <a href="#form" class="btn">Открыть таблицу целиком →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── MATH ─────────────── -->
+<section id="math">
+  <div class="container">
+    <div class="fade-up">
+      <span class="tag">Математика первого месяца</span>
+      <h2 style="font-size:clamp(26px,4vw,40px); margin-bottom:16px;">Не история успеха. Просто цифры.</h2>
+      <p style="color:var(--muted); font-size:17px; max-width:580px;">В гайде каждый способ разобран пошагово. Вот один из расчётов — без прикрас:</p>
+    </div>
+    <div class="calc-box fade-up">
+      <div class="calc-row">
+        <span class="label">Вложения (стартовый набор)</span>
+        <span class="value red">−45 000 ₽</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Продаж за месяц</span>
+        <span class="value">15 шт.</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Средний чек</span>
+        <span class="value">33 000 ₽</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Выручка</span>
+        <span class="value">495 000 ₽</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Маржинальность</span>
+        <span class="value gold">90%</span>
+      </div>
+      <div class="calc-total">
+        <span class="label">Чистая прибыль<br><small style="color:var(--muted);font-weight:400;">за первый календарный месяц</small></span>
+        <span class="value">450 000 ₽</span>
+      </div>
+    </div>
+    <p style="color:var(--muted); font-size:14px; margin-top:20px; font-style:italic;" class="fade-up">Внутри гайда — ещё 8 сценариев с аналогичными расчётами. Выберите свой.</p>
+  </div>
+</section>
+
+<!-- ─────────────── OBJECTIONS ─────────────── -->
+<section id="objections">
+  <div class="container">
+    <div class="fade-up">
+      <span class="tag">Возражения</span>
+      <h2 style="font-size:clamp(26px,4vw,38px); margin-bottom:12px;">Мы знаем, что вы сейчас думаете</h2>
+    </div>
+    <div class="obj-list">
+      <div class="obj-item fade-up">
+        <span class="obj-num">01</span>
+        <div>
+          <p class="obj-q">«У меня нет миллиона на свой бизнес»</p>
+          <p class="obj-a">В гайде есть способы, где стартовая сумма — как один поход в ресторан. Порог входа ниже, чем вы думаете.</p>
+        </div>
+      </div>
+      <div class="obj-item fade-up">
+        <span class="obj-num">02</span>
+        <div>
+          <p class="obj-q">«Я не эксперт и не умею создавать курсы»</p>
+          <p class="obj-a">Вы узнаете, как продавать уже готовый, упакованный продукт — без 6 месяцев на его создание.</p>
+        </div>
+      </div>
+      <div class="obj-item fade-up">
+        <span class="obj-num">03</span>
+        <div>
+          <p class="obj-q">«А вдруг это финансовая пирамида?»</p>
+          <p class="obj-a">В гайде — чёткий чеклист: как за 5 минут отличить легальный инфобизнес с реальным продуктом от сомнительных схем.</p>
+        </div>
+      </div>
+      <div class="obj-item fade-up">
+        <span class="obj-num">04</span>
+        <div>
+          <p class="obj-q">«Зачем вы даёте это бесплатно?»</p>
+          <p class="obj-a">Потому что мы отбираем людей, с которыми будем работать. Не всем подходит этот путь — и это честно. Прочитайте, и сами поймёте, ваше это или нет.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── PLAN ─────────────── -->
+<section id="plan">
+  <div class="container">
+    <div class="fade-up">
+      <span class="tag">Что внутри</span>
+      <h2 style="font-size:clamp(26px,4vw,40px); margin-bottom:12px;">30 дней. Пошагово. За руку.</h2>
+      <p style="color:var(--muted); font-size:17px; margin-bottom:0;">Гайд — это не вдохновение. Это инструкция.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-up">
+        <div class="tl-dot">1</div>
+        <div class="tl-body">
+          <h3>День 1 — Вход в систему</h3>
+          <p>Регистрация, доступ к готовой платформе, первый шаг. Занимает 30 минут.</p>
+          <span class="tl-result">Вы уже внутри</span>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot">2</div>
+        <div class="tl-body">
+          <h3>Дни 4–15 — Первые продажи</h3>
+          <p>Скрипты переговоров. Инструкции по поиску клиентов. Всё прописано — ничего не нужно придумывать.</p>
+          <span class="tl-result">До 450 000 ₽ прибыли</span>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot">3</div>
+        <div class="tl-body">
+          <h3>Дни 21–30 — Первые партнёры</h3>
+          <p>Структура начинает работать без вашего постоянного участия. Это и есть та самая «ножка» пассивного дохода.</p>
+          <span class="tl-result">Пассивный доход запущен</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── FORK ─────────────── -->
+<section id="fork">
+  <div class="container">
+    <div class="fade-up">
+      <span class="tag">Выбор</span>
+      <h2 style="font-size:clamp(26px,4vw,40px); margin-bottom:12px;">Через год вы окажетесь<br>в одном из двух мест.</h2>
+      <p style="color:var(--muted); font-size:17px;">Разница — это сегодняшнее решение.</p>
+    </div>
+    <div class="fork-grid">
+      <div class="fork-card fork-bad fade-up">
+        <div class="fork-label">Вариант А — не скачал</div>
+        <ul>
+          <li>Та же работа, тот же потолок</li>
+          <li>Один источник дохода</li>
+          <li>Один человек решает, сколько вы стоите</li>
+          <li>Ощущение, что время уходит</li>
+        </ul>
+      </div>
+      <div class="fork-card fork-good fade-up">
+        <div class="fork-label">Вариант Б — скачал и сделал</div>
+        <ul>
+          <li>Несколько источников дохода</li>
+          <li>Структура работает без вас</li>
+          <li>Вы управляете активами, не временем</li>
+        </ul>
+        <div class="fork-income">
+          от 1 500 000 ₽
+          <small>среднемесячный доход к году</small>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;" class="fade-up">
+      <a href="#form" class="btn" style="font-size:15px; padding:22px 52px;">Я хочу в вариант Б →</a>
+      <span class="microcopy">Гайд бесплатный. Решение — ваше.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── WHY FREE ─────────────── -->
+<section id="why-free">
+  <div class="container">
+    <div class="why-free-inner fade-up">
+      <div class="why-free-icon">🎯</div>
+      <div class="why-free-text">
+        <h2>Почему гайд бесплатный?</h2>
+        <p>Потому что нам не нужны все подряд. <strong>Нам нужны люди, которые готовы действовать.</strong> Гайд — это фильтр. Если вы прочитаете и не сделаете ни шага — ничего страшного, просто этот путь не для вас. Если сделаете — мы окажемся рядом и поможем вырасти быстрее. Вот и вся логика.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── FORM ─────────────── -->
+<section id="form">
+  <div class="container">
+    <div class="form-wrap fade-up">
+      <h2>Получить гайд</h2>
+      <p class="sub">PDF · 47 страниц · Расчёты, скрипты, план на 30 дней</p>
+      <div class="field">
+        <input type="text" placeholder="Ваше имя">
+      </div>
+      <div class="field">
+        <input type="text" placeholder="Email или номер телефона">
+      </div>
+      <button class="btn form-btn" onclick="handleSubmit(this)">Скачать гайд (PDF) →</button>
+      <p class="guarantee">
+        <strong>Честная гарантия:</strong> если внутри вы не найдёте хотя бы 3 способа, которые можно применить завтра без больших вложений — просто закройте файл. Вы ничего не потеряли.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2025 · Все права защищены · Информация носит ознакомительный характер
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    const inputs = btn.closest('.form-wrap').querySelectorAll('input');
+    const name = inputs[0].value.trim();
+    const contact = inputs[1].value.trim();
+    if (!name || !contact) {
+      inputs[!name ? 0 : 1].style.borderColor = 'var(--red)';
+      setTimeout(() => { inputs[0].style.borderColor=''; inputs[1].style.borderColor=''; }, 2000);
+      return;
+    }
+    btn.textContent = '✓ Отправляем…';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--black)';
+    setTimeout(() => {
+      btn.closest('.form-wrap').innerHTML = `
+        <div style="text-align:center; padding:20px 0;">
+          <div style="font-size:56px; margin-bottom:20px;">✅</div>
+          <h2 style="margin-bottom:12px;">Готово, ${name}!</h2>
+          <p style="color:var(--muted); font-size:16px; line-height:1.7;">Гайд уже летит к вам.<br>Проверьте почту или ждите звонка в течение 15 минут.</p>
+        </div>`;
+    }, 1200);
+  }
+</script>
+</body>
+</html>
